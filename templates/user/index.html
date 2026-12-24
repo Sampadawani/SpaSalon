@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glamour Salon - Where Elegance Meets Style</title>
+  <link rel="stylesheet" href="/static/user.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Glamour Salon</h1>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="{{ url_for('my_appointments') }}">My Appointments</a>
+        <a href="#contact">Contact</a>
+        <a href="{{ url_for('login') }}" class="btn btn-login">Login</a>
+        <a href="{{ url_for('signup') }}" class="btn btn-primary">Signup</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cover" id="home">
+    <div class="cover-content">
+      <h1 class="animate-fade-in">WELCOME TO GLAMOUR SALON</h1>
+      <p class="animate-slide-up">WHERE ELEGANCE MEETS STYLE</p>
+      <a href="#services" class="btn btn-white animate-slide-up-delay">Explore Our Services</a>
+    </div>
+  </section>
+
+  <section class="about section-spacing" id="about">
+    <div class="container">
+      <h2 class="section-title">ABOUT US</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead-text">
+            At Glamour Salon, we believe beauty is more than just appearance—it’s confidence,
+            care, and self-expression. Our mission is to provide personalized services that
+            make you feel refreshed, radiant, and confident every time you step out of our doors.
+          </p>
+          <div class="about-promises">
+            <div class="promise-item">
+              <h3><i class="icon-haircut"></i> Our Promise</h3>
+              <p>We combine luxury with comfort, offering a place where elegance meets style. With top-quality products, skilled stylists, and a warm, welcoming atmosphere, we make every appointment a moment to remember.</p>
+            </div>
+            <div class="promise-item">
+              <h3><i class="icon-sparkle"></i> Why Choose Us?</h3>
+              <ul>
+                <li>Personalized care tailored to your unique style</li>
+                <li>Expert stylists & beauty professionals</li>
+                <li>Trend-driven techniques blended with timeless elegance</li>
+                <li>Relaxing ambiance that makes you feel at home</li>
+              </ul>
+            </div>
+          </div>
+          <p class="signature-text"><strong>YOUR STYLE, YOUR CONFIDENCE, YOUR SALON ✨</strong></p>
+        </div>
+        <div class="about-image">
+          <img src="{{ url_for('static', filename='images/about-us.jpg') }}" alt="A stylish salon interior" class="rounded-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services section-spacing bg-light" id="services">
+    <div class="container">
+      <h2 class="section-title">WHAT WE OFFER</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-haircut.jpg') }}" alt="Hair Care">
+          <h3>Hair Cut</h3>
+          <ul>
+            <li>Tailored to Your Style</li>
+            <li>Healthy Hair, Stunning Results</li>
+            <li>From Classic to Contemporary</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-skincare.jpg') }}" alt="Hair Care">
+          <h3>Skin Care</h3>
+          <ul>
+            <li>Personalized Skin Analysis</li>
+            <li>A Path to Long-Term Skin Health</li>
+            <li>Professional-Grade Treatments & Products</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-hair.jpg') }}" alt="Hair Care">
+          <h3>Hair Care</h3>
+          <ul>
+            <li>Styling, Coloring, Highlights</li>
+            <li>Keratin & Smoothening Treatments</li>
+            <li>Hair Spa & Deep Conditioning</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-nails.jpg') }}" alt="Nail Care">
+          <h3>Nail Care</h3>
+          <ul>
+            <li>Manicures & Pedicures</li>
+            <li>Nail Extensions & Art</li>
+            <li>Gel Polish Application</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-makeup.jpg') }}" alt="Makeup">
+          <h3>Makeup</h3>
+          <ul>
+            <li>Bridal & Party Makeup</li>
+            <li>HD & Airbrush Makeup</li>
+            <li>Lash & Brow Enhancements</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <img src="{{ url_for('static', filename='images/service-spa.jpg') }}" alt="Spa & Wellness">
+          <h3>Spa & Wellness</h3>
+          <ul>
+            <li>Aromatherapy & Body Massage</li>
+            <li>Body Polishing & Wraps</li>
+            <li>Relaxing Head & Foot Massage</li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="{{ url_for('user_services') }}" class="btn btn-lg btn-primary">View All Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery section-spacing" id="gallery">
+    <div class="container">
+      <h2 class="section-title">OUR WORK</h2>
+      <div class="gallery-grid">
+        <img src="{{ url_for('static', filename='images/gallery1.jpg') }}" alt="Gallery image 1" class="gallery-item">
+        <img src="{{ url_for('static', filename='images/gallery2.jpg') }}" alt="Gallery image 2" class="gallery-item">
+        <img src="{{ url_for('static', filename='images/gallery3.jpg') }}" alt="Gallery image 3" class="gallery-item">
+        <img src="{{ url_for('static', filename='images/gallery4.jpg') }}" alt="Gallery image 4" class="gallery-item">
+        <img src="{{ url_for('static', filename='images/gallery5.jpg') }}" alt="Gallery image 5" class="gallery-item">
+        <img src="{{ url_for('static', filename='images/gallery6.jpg') }}" alt="Gallery image 6" class="gallery-item">
+      </div>
+    </div>
+  </section>
+
+  <section class="product-spotlight section-spacing bg-light" id="products">
+    <div class="container">
+      <h2 class="section-title">PRODUCT SPOTLIGHT</h2>
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" data-category="trending">TRENDING</button>
+          <button class="tab-btn" data-category="skin">SKIN</button>
+          <button class="tab-btn" data-category="hair">HAIR</button>
+          <button class="tab-btn" data-category="makeup">MAKEUP</button>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <div class="card product-card" data-category="trending hair">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename='images/product1.jpg') }}" alt="De Fabulous Reviver Hair Repair Shampoo">
+            <span class="badge">BESTSELLER</span>
+          </div>
+          <div class="card-body">
+            <h3>De Fabulous Reviver Hair Repair Shampoo</h3>
+            <p class="product-size">250ml</p>
+            <p class="product-price">₹ 1,939 <span class="old-price">₹ 1,575</span></p>
+            <button class="btn btn-secondary">ADD TO CART</button>
+          </div>
+        </div>
+        <div class="card product-card" data-category="trending hair">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename='images/product2.jpg') }}" alt="De Fabulous Reviver Hair Repair Conditioner">
+            <span class="badge">BESTSELLER</span>
+          </div>
+          <div class="card-body">
+            <h3>De Fabulous Reviver Hair Repair Conditioner</h3>
+            <p class="product-size">250ml</p>
+            <p class="product-price">₹ 1,839 <span class="old-price">₹ 1,675</span></p>
+            <button class="btn btn-secondary">ADD TO CART</button>
+          </div>
+        </div>
+        <div class="card product-card" data-category="trending hair">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename='images/product3.jpg') }}" alt="Schwarzkopf Professional Repair Rescue Shampoo">
+            <span class="badge badge-hot">HOT</span>
+          </div>
+          <div class="card-body">
+            <h3>Schwarzkopf Professional Repair Rescue Shampoo</h3>
+            <p class="product-size">250ml</p>
+            <p class="product-price">₹ 978 <span class="old-price">₹ 1,150</span></p>
+            <button class="btn btn-secondary">ADD TO CART</button>
+          </div>
+        </div>
+        <div class="card product-card" data-category="trending hair">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename='images/product4.jpg') }}" alt="De Fabulous Reviver Hair Repair Kit">
+            <span class="badge">BESTSELLER</span>
+          </div>
+          
+          <div class="card-body">
+            <h3>De Fabulous Reviver Hair Repair Kit</h3>
+            <p class="product-size">Kit</p>
+            <p class="product-price">₹ 2,295 <span class="old-price">₹ 2,700</span></p>
+            <button class="btn btn-secondary">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="all-products.html" class="btn btn-primary">View All Products</a>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials section-spacing" id="testimonials">
+    <div class="container">
+      <h2 class="section-title">WHAT CLIENTS SAY</h2>
+      <div class="testimonial-boxes">
+        <div class="testimonial">
+          <p class="testimonial-quote">“Absolutely love the service here. The team is so friendly and skilled!”</p>
+          <h4 class="testimonial-author">- Priya S.</h4>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-quote">“The best salon experience I’ve ever had. Highly recommend their facial treatments!”</p>
+          <h4 class="testimonial-author">- Meena K.</h4>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-quote">“Got my bridal makeover done here. Couldn’t have asked for better!”</p>
+          <h4 class="testimonial-author">- Ritu R.</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta section-spacing bg-pink">
+    <div class="container text-center">
+      <h2>READY TO FEEL GLAMOROUS?</h2>
+      <p>Book your personalized salon experience today and let us transform your style.</p>
+      <a href="{{ url_for('user_services') }}" class="btn btn-white btn-lg">BOOK AN APPOINTMENT</a>
+    </div>
+  </section>
+
+  <section class="contact section-spacing" id="contact">
+    <div class="container">
+      <h2 class="section-title">CONTACT US</h2>
+      <div class="contact-details">
+        <p><i class="icon-email"></i> Email: <a href="mailto:contact@glamoursalon.com">contact@glamoursalon.com</a></p>
+        <p><i class="icon-phone"></i> Phone: +91-98765-43210</p>
+        <p><i class="icon-map"></i> Address: 123, Glamour Street, Mumbai, India</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter bg-light">
+    <div class="container text-center">
+      <h3>Stay in Touch</h3>
+      <p>Subscribe to our newsletter for exclusive offers and updates</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Glamour Salon. All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="icon-facebook"></i></a>
+        <a href="#"><i class="icon-instagram"></i></a>
+        <a href="#"><i class="icon-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

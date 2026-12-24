@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+</head>
+<body>
+    <h1>My Bookings</h1>
+    {% if bookings %}
+        <ul>
+            {% for b in bookings %}
+            <li>
+                <b>{{ b[1] }}</b> - {{ b[2] }} at {{ b[3] }} → Status: {{ b[4] }}
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No bookings yet.</p>
+    {% endif %}
+    <a href="{{ url_for('user_services') }}">Book Another Service</a>
+</body>
+</html>

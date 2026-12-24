@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe4ec;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #ff4f94;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #e91e63;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #ff4f94;
+            color: white;
+        }
+
+        tr:hover {
+            background: #ffe4ec;
+        }
+
+        .btn-cancel {
+            background: #ff4f94;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #e91e63;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>My Appointments</h2>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div style="background-color:#d4edda; color:#155724; padding:10px; margin:10px auto; width:80%; text-align:center; border-radius:5px;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Cancel</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if appointments %}
+                {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ appointment.service_name }}</td>
+                        <td>{{ appointment.date }}</td>
+                        <td>{{ appointment.time }}</td>
+                        <td>
+                            {% if appointment.status == 'Cancelled' %}
+                                <span style="color:#f44336; font-weight:bold;">
+                                    {{ appointment.status }}
+                                </span>
+                            {% else %}
+                                {{ appointment.status }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if appointment.status != 'Cancelled' %}
+                                <a href="{{ url_for('cancel_appointment', id=appointment.id) }}" class="btn-cancel">
+                                    Cancel
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6">No appointments booked yet.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</body>
+</html>

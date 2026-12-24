@@ -1,0 +1,182 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body Styling */
+body {
+  background: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+}
+
+/* Container / Card */
+.container, 
+.dashboard-container {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+  width: 85%;
+  max-width: 1000px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Headings */
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1a73e8;
+}
+
+/* Paragraphs */
+p {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* Dashboard Buttons */
+.dashboard-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 15px;
+  border-radius: 8px;
+  background: #1a73e8;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #155fc4;
+  transform: translateY(-2px);
+}
+
+.btn.logout {
+  background: #e53935;
+}
+
+.btn.logout:hover {
+  background: #c62828;
+}
+
+/* Forms */
+form {
+  margin: 15px 0;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0px 0px 5px rgba(26, 115, 232, 0.4);
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #1a73e8;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #155fc4;
+  transform: translateY(-2px);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+table th {
+  background: #1a73e8;
+  color: white;
+  text-align: left;
+  padding: 12px;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+  background: #f1f7ff;
+}
+
+/* Approve/Reject/Delete Buttons */
+form button {
+  margin: 3px;
+}
+
+form button:nth-child(1) {
+  background: #43a047; /* Green for approve */
+}
+
+form button:nth-child(1):hover {
+  background: #2e7d32;
+}
+
+form button:nth-child(2) {
+  background: #e53935; /* Red for reject */
+}
+
+form button:nth-child(2):hover {
+  background: #c62828;
+}
+
+form button:nth-child(3) {
+  background: #757575; /* Gray for delete */
+}
+
+form button:nth-child(3):hover {
+  background: #424242;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

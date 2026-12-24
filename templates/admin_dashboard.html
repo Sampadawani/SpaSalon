@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link href="{{url_for('static' , filename='admin.css')}}" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard-container">
+    <h1>GLAMOUR SALON</h1>
+    <h1>Welcome, Admin!</h1>
+    <p>Select an option below:</p>
+    <div class="dashboard-buttons">
+      <a href="{{url_for('manage_services')}}" class="btn">Manage Services</a>
+      <a href="{{ url_for('manage_bookings') }}" class="btn">Manage Bookings</a>
+      <a href="{{url_for('admin_login')}}" class="btn logout">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
