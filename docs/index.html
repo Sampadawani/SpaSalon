@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Glamour Salon - Where Elegance Meets Style</title>
-  <link rel="stylesheet" href="static/user.css">
+  <link rel="stylesheet" href="/static/user.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -19,10 +19,10 @@
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#gallery">Gallery</a>
-        <a href="{{ url_for('my_appointments') }}">My Appointments</a>
+        <a href="my_appointments.html">My Appointments</a>
         <a href="#contact">Contact</a>
-        <a href="{{ url_for('login') }}" class="btn btn-login">Login</a>
-        <a href="{{ url_for('signup') }}" class="btn btn-primary">Signup</a>
+        <a href="login.html" class="btn btn-login">Login</a>
+        <a href="signup.html" class="btn btn-primary">Signup</a>
       </nav>
     </div>
   </header>
@@ -129,7 +129,7 @@
         </div>
       </div>
       <div class="text-center mt-5">
-        <a href="{{ url_for('user_services') }}" class="btn btn-lg btn-primary">View All Services â†’</a>
+        <a href="services.html" class="btn btn-lg btn-primary">View All Services â†’</a>
       </div>
     </div>
   </section>
@@ -240,7 +240,7 @@
     <div class="container text-center">
       <h2>READY TO FEEL GLAMOROUS?</h2>
       <p>Book your personalized salon experience today and let us transform your style.</p>
-      <a href="{{ url_for('user_services') }}" class="btn btn-white btn-lg">BOOK AN APPOINTMENT</a>
+      <a href="services.html" class="btn btn-white btn-lg">BOOK AN APPOINTMENT</a>
     </div>
   </section>
 
@@ -277,6 +277,6 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="static/script.js"></script>
 </body>
 </html>
